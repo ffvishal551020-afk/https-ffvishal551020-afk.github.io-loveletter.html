@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter for KUKKU jii 💌</title>
+<style>
+body {
+    margin:0;
+    font-family: 'Trebuchet MS', Helvetica, sans-serif;
+    background:#000;
+    overflow:hidden;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Envelope style */
+#envelope {
+    width:300px;
+    height:200px;
+    background:#ff4b5c;
+    position:relative;
+    cursor:pointer;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition: transform 1s;
+    z-index:10;
+}
+#envelope h2 {
+    margin:0;
+    text-align:center;
+    color:white;
+}
+
+/* Letter pages container */
+#letter {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    overflow-y:auto;
+}
+
+/* Section styling */
+section {
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:column;
+    font-size:22px;
+    font-style:italic;
+    line-height:1.5em;
+    position:relative;
+}
+
+/* Stars */
+.star {
+    position:fixed;
+    border-radius:50%;
+    background: rgba(255,255,255,0.8);
+    animation: twinkle 2s infinite alternate;
+    z-index:1;
+    box-shadow: 0 0 4px 1px rgba(255,255,255,0.5);
+}
+@keyframes twinkle {
+    0% {opacity:0.2;}
+    50% {opacity:1;}
+    100% {opacity:0.2;}
+}
+
+/* Fade-in messages */
+.message {
+    opacity:0;
+    animation: fadein 3s forwards;
+    z-index:5;
+    max-width:85%;
+    margin:20px;
+}
+@keyframes fadein { from{opacity:0;} to{opacity:1;} }
+
+/* Navigation buttons */
+.nav-btn {
+    margin-top:20px;
+    background:#ff4b5c;
+    border:none;
+    padding:10px 20px;
+    color:white;
+    font-size:16px;
+    border-radius:10px;
+    cursor:pointer;
+    z-index:10;
+}
+.nav-btn:hover { background:#ff2e3c; }
+</style>
+</head>
+<body>
+
+<!-- Envelope Cover -->
+<div id="envelope">
+    <h2>💌 Click to Open Your Love Letter 💌</h2>
+</div>
+
+<!-- Letter Pages -->
+<div id="letter">
+    <!-- Section 1 -->
+    <section style="background:radial-gradient(#000428,#004e92);" id="sec1">
+        <div class="message">💗💖🌷<br>My sweetest KUKKU jii,<br>Every thought of you lights up my heart.<br>You are my moon, my stars, my everything.<br>💖🌷💗</div>
+        <button class="nav-btn" onclick="scrollToSection('sec2')">Next ➡️</button>
+    </section>
+    <!-- Section 2 -->
+    <section style="background:radial-gradient(#20002c,#cbb4d4);" id="sec2">
+        <div class="message">💖🌷💗<br>KUKKU jii, your smile is my sunshine.<br>Your presence makes my world magical.<br>I love you more than words can say.<br>💗🌷💖</div>
+        <button class="nav-btn" onclick="scrollToSection('sec1')">⬅️ Back</button>
+        <button class="nav-btn" onclick="scrollToSection('sec3')">Next ➡️</button>
+    </section>
+    <!-- Section 3 -->
+    <section style="background:radial-gradient(#0f2027,#2c5364);" id="sec3">
+        <div class="message">💗🌷💖<br>My KUKKU jii, forever in my heart.<br>Every beat whispers your name.<br>You are my everything, now and always.<br>💖🌷💗</div>
+        <button class="nav-btn" onclick="scrollToSection('sec2')">⬅️ Back</button>
+        <button class="nav-btn" onclick="scrollToSection('sec4')">Next ➡️</button>
+    </section>
+    <!-- Section 4 -->
+    <section style="background:radial-gradient(#4a148c,#880e4f);" id="sec4">
+        <div class="message">💖💗🌷<br>Sweetest KUKKU jii,<br>Every moment with you is magic.<br>My heart beats for you alone.<br>You make life beautiful.💗🌷💖</div>
+        <button class="nav-btn" onclick="scrollToSection('sec3')">⬅️ Back</button>
+        <button class="nav-btn" onclick="scrollToSection('sec1')">Start 🔄</button>
+    </section>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Open the letter on click
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+const music = document.getElementById('bgMusic');
+
+envelope.addEventListener('click',()=>{
+    envelope.style.transform='scaleY(0.1)'; // simulate envelope opening
+    setTimeout(()=>{
+        envelope.style.display='none';
+        letter.style.display='flex';
+        music.play();
+    },1000);
+});
+
+// Smooth scroll
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// Create twinkling stars
+for(let i=0;i<150;i++){
+    const star=document.createElement('div');
+    star.className='star';
+    const size = 1 + Math.random()*3;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.top = Math.random()*100 + 'vh';
+    star.style.left = Math.random()*100 + 'vw';
+    star.style.animationDuration = (1 + Math.random()*3) + 's';
+    star.style.boxShadow = `0 0 ${size*2}px ${size/2}px rgba(255,255,255,0.5)`;
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
